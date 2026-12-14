@@ -1,0 +1,20 @@
+#include <iostream>
+#include <vector>
+#include <set>
+#include <string>
+#include <locale.h>
+
+int main() {
+    setlocale(LC_ALL, "Russian");
+    std::vector<std::string> ips = {
+        "192.168.1.1", "10.0.0.5", "192.168.1.1",
+        "172.16.0.1", "10.0.0.5", "8.8.8.8"
+    };
+    // std::set автоматически удаляет дубликаты и сортируем
+    std::set<std::string> uniqueIps(ips.begin(), ips.end());
+    std::cout << "Уникальные IP:\n";
+    for (const auto& ip : uniqueIps) {
+        std::cout << ip << "\n";
+    }
+    return 0;
+}
